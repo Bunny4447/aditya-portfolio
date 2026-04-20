@@ -6,14 +6,14 @@ import "./styles/Navbar.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// keep variable so other files don’t break
-export let smoother: any;
+// ✅ FIX: give smoother a safe default object
+export let smoother = {
+  paused: () => {},
+  scrollTo: () => {},
+};
 
 const Navbar = () => {
   useEffect(() => {
-    // ❌ Removed ScrollSmoother.create()
-
-    // keep same behavior (disable scroll initially if needed)
     document.body.style.overflow = "auto";
 
     let links = document.querySelectorAll(".header ul a");
@@ -27,7 +27,6 @@ const Navbar = () => {
           let elem = e.currentTarget as HTMLAnchorElement;
           let section = elem.getAttribute("data-href");
 
-          // ✅ replaced smoother.scrollTo with native scroll
           if (section) {
             document.querySelector(section)?.scrollIntoView({
               behavior: "smooth",
@@ -37,8 +36,6 @@ const Navbar = () => {
         }
       });
     });
-
-    // ❌ Removed ScrollSmoother.refresh()
   }, []);
 
   return (
